@@ -45,14 +45,5 @@ namespace Carz_Co
             Console.WriteLine("\nPlease press any key . . .");
             Console.ReadKey();
         }
-        //static void DriveVehicles(List<Vehicle> vehicles)
-        //{
-        //    foreach (var vehicle in vehicles)
-        //    {
-        //        vehicle.Drive();
-               
-        //    }
-        //}
-
     }
 }

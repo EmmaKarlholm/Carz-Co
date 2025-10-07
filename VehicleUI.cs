@@ -35,11 +35,14 @@ namespace Carz_Co
 
                 switch (menu)
                 {
+                    //Shows all the current vehicles
                     case MenuOptions.ShowVehicles:
                         Console.Clear();
                         vehicleManager.PrintVehicles();
                         Program.Pause();
                         break;
+
+                        //Adds the vechile after asking for brand, model, passengercapacity, fueltype, maxspeed
                     case MenuOptions.AddVehicle:
                         Console.Clear();
                         string brand = Menu.ReadInput("What brand is the vehicle?",maxLength:40);
@@ -50,18 +53,26 @@ namespace Carz_Co
                         Vehicle vehicle = GetVehicleType<Vehicle>(brand, model, passangerCapacity, fuelType, maxSpeed);
                         vehicleManager.AddVehicle(vehicle);
                         break;
+
+                        //Reserves the vehicle and removes it from the vehicle-list
                     case MenuOptions.ReserveVehicle:
                         Console.Clear();
                         List<Vehicle> vehicleList = vehicleManager.VehicleList;
-                        int reservedVehicleIndex = Menu.ReadOptionIndex<string>("Which vehicle would you like to reserve?", vehicleList.Select(vehicle => $"{vehicle.Brand} - {vehicle.Model}").ToArray());
+                        // Menu UI for getting index of the car. Uses Linq to put vehicle brand and vehicle model in a string array
+                        string[] menuIndexOptions = vehicleList.Select(vehicle => $"{vehicle.Brand} - {vehicle.Model}").ToArray();
+                        int reservedVehicleIndex = Menu.ReadOptionIndex<string>("Which vehicle would you like to reserve?", menuIndexOptions);
                         Console.Write("Vehicle Price: ");
                         double price = UserInput.Double();
                         vehicleManager.Reserve(vehicleList[reservedVehicleIndex], price);
                         break;
+
+                        //Shows the budget, the comment color lies, we have been in the red for 2+ years
                     case MenuOptions.ShowSalesReport:
                         salesAnalyser.GenerateSalesReport();
                         Program.Pause();
                         break;
+
+                        //Exit the program
                     case MenuOptions.Quit:
                         Console.WriteLine("\n\n\t\tHave a nice day!");
                         isRunning = false;
@@ -69,7 +80,7 @@ namespace Carz_Co
                 }
             }
         }
-
+        // Generic method that returns a type of Vehicle class (eg. Car or Motorcycle). Takes in values to create a new type of vehicle
         private T GetVehicleType<T>(string brand, string model, int passangerCapacity, string fuelType, int maxSpeed) where T : Vehicle
         {
             string[] menuOptions =
@@ -80,6 +91,7 @@ namespace Carz_Co
                 "Bus",
                 "Boat"
             };
+            // Menu UI for choosing type of vehicle
             VehicleTypes menu = Menu.ReadOption<string, VehicleTypes>("What type of vehicle are you adding?", menuOptions);
             switch (menu)
             {
@@ -97,6 +109,7 @@ namespace Carz_Co
             return default;
         }
 
+        //Options for menu 1
         public enum MenuOptions
         {
             ShowVehicles,
@@ -105,6 +118,8 @@ namespace Carz_Co
             ShowSalesReport,
             Quit
         }
+
+        //Options for choosing vehicletype
         public enum VehicleTypes
         {
             Car,

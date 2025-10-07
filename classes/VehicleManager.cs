@@ -1,4 +1,4 @@
-﻿using Carz_Co.classes.Vehicles;
+﻿ using Carz_Co.classes.Vehicles;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -40,6 +40,7 @@ namespace Carz_Co.classes
             MaintenanceRecords.TryAdd(vehicle, new List<MaintenanceRecord>());
         }
 
+        // User adds an entry in a vehicle's maintenance record, such as oil change etc...
         public void AddMaintenanceRecord(Vehicle vehicle, string carChange)
         {
             MaintenanceRecord record = new MaintenanceRecord(vehicle, carChange);
@@ -57,6 +58,7 @@ namespace Carz_Co.classes
             ReservedVehicleList.Add(vehicle);
         }
 
+        // Prints all available vehicles
         public void PrintVehicles()
         {
             foreach (var vehicle in VehicleList)

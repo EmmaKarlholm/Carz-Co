@@ -19,21 +19,3 @@ namespace Carz_Co.classes
         }
     }
 }
-
-
-
-
-
-
-/*  KEY       VALUE (string)
- * volvo        byt olja
- * saab         byt däck
- * biljävel     List<MaintancerRecord>
- * 
- * 
- * 
- * 
- * 
- * 
- * 
- */
